@@ -1,0 +1,23 @@
+<div class="dashboard-table-header">Colecciones</div>
+<table class="dashboard-table">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+    </tr>
+  </thead>
+  <tbody>
+    @if (loading()) {
+      <tr><td>Cargando colecciones...</td></tr>
+    } @else if (error()) {
+      <tr><td style="color: red">Error: {{ error() }}</td></tr>
+    } @else if (collections().length === 0) {
+      <tr><td>No se encontraron colecciones.</td></tr>
+    } @else {
+      @for (name of collections(); track name) {
+        <tr>
+          <td><a class="dashboard-link" href="#" (click)="selectCollection(name)">{{ name }}</a></td>
+        </tr>
+      }
+    }
+  </tbody>
+</table>

@@ -1,0 +1,16 @@
+<div class="start-menu-wrapper">
+  <div class="start-menu-title">Stats Menu</div>
+  <ul class="start-menu-list">
+    @if (loading()) {
+      <li>Cargando colecciones...</li>
+    } @else if (error()) {
+      <li style="color: red">Error: {{ error() }}</li>
+    } @else {
+      @for (name of collections(); track name) {
+        <li>
+          <button class="start-menu-btn" (click)="selectCollection(name)">{{ name }}</button>
+        </li>
+      }
+    }
+  </ul>
+</div>

@@ -1,0 +1,36 @@
+<!-- Modal de edición -->
+<div *ngIf="editingDoc()" class="edit-modal">
+  <div class="edit-modal-content">
+    <h3>Editar fila</h3>
+    <form>
+      <div *ngFor="let key of docKeys">
+        <label>{{ key }}</label>
+        <input [value]="editingData()[key]" (input)="onEditField(key, $event.target.value)" />
+      </div>
+    </form>
+    <button (click)="onSaveEdit()">Guardar</button>
+    <button (click)="onCancelEdit()">Cancelar</button>
+  </div>
+</div>
+<div class="collection-table-wrapper">
+  <div *ngIf="documentsLoading()" class="dashboard-detail-empty">Cargando documentos...</div>
+  <div *ngIf="!documentsLoading() && documentsError()" class="dashboard-detail-empty" style="color: red">Error: {{ documentsError() }}</div>
+  <div *ngIf="!documentsLoading() && !documentsError() && documents().length === 0" class="dashboard-detail-empty">No hay documentos en esta colección.</div>
+  <table *ngIf="!documentsLoading() && !documentsError() && documents().length > 0" class="dashboard-table">
+    <thead>
+      <tr>
+        <th *ngFor="let key of docKeys">{{ key }}</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let doc of sortedDocuments; trackBy: trackById">
+        <td *ngFor="let key of docKeys">{{ doc[key] }}</td>
+        <td>
+          <button class="dashboard-btn dashboard-btn-sm" title="Editar" (click)="onEdit(doc)">✏️</button>
+          <button class="dashboard-btn dashboard-btn-sm dashboard-btn-danger" title="Eliminar" (click)="onDelete(doc)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

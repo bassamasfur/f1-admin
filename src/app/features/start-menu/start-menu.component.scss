@@ -1,0 +1,35 @@
+.start-menu-wrapper {
+  background: #232a3b;
+  color: #fff;
+  padding: 24px 0 24px 0;
+  border-radius: 16px 0 0 16px;
+  min-width: 220px;
+  height: 100%;
+}
+.start-menu-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 18px;
+  padding-left: 24px;
+}
+.start-menu-list {
+  list-style: none;
+  padding: 0 0 0 24px;
+  margin: 0;
+}
+.start-menu-btn {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  padding: 8px 0;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.start-menu-btn:hover,
+.start-menu-btn.active {
+  background: #31407a;
+}
