@@ -1,3 +1,4 @@
+import { getAuth } from 'firebase/auth';
 import { Component, signal, inject, input, effect } from '@angular/core';
 import { NgIf, NgFor } from '@angular/common';
 import { FirestoreService } from '../../core/services/firestore.service';
@@ -140,6 +141,7 @@ export class CollectionTableComponent {
     // Efecto reactivo: solo carga documentos cuando collectionName cambia y tiene valor
     effect(() => {
       const name = this.collectionName();
+      // Depuración: log del usuario autenticado
       if (name) {
         this.loadDocuments();
       } else {
